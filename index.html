@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mgshopp - Dijital Oyun Anahtarı</title>
+<meta name="description" content="mgshopp - Güvenilir dijital oyun anahtarı ve hesap satış platformu. Anında teslimat, 7/24 destek.">
+<meta name="theme-color" content="#6366f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#6366f1;--accent:#06b6d4;--primary-rgb:99,102,241;--accent-rgb:6,182,212}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#0a0a0a;color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#mbg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:.8}
+.macc{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+.mh,.mv{position:absolute;background:rgba(255,255,255,.05)}
+.mh{height:1px;left:0;right:0;transform:scaleX(0);transform-origin:50%;animation:mdx 1s cubic-bezier(.22,.61,.36,1) forwards}
+.mh:nth-child(1){top:20%;animation-delay:.2s}.mh:nth-child(2){top:50%;animation-delay:.4s}.mh:nth-child(3){top:80%;animation-delay:.6s}
+.mv{width:1px;top:0;bottom:0;transform:scaleY(0);transform-origin:50% 0;animation:mdy 1.1s cubic-bezier(.22,.61,.36,1) forwards}
+.mv:nth-child(4){left:20%;animation-delay:.7s}.mv:nth-child(5){left:50%;animation-delay:.85s}.mv:nth-child(6){left:80%;animation-delay:1s}
+@keyframes mdx{0%{transform:scaleX(0);opacity:0}60%{opacity:.6}100%{transform:scaleX(1);opacity:.45}}
+@keyframes mdy{0%{transform:scaleY(0);opacity:0}60%{opacity:.6}100%{transform:scaleY(1);opacity:.45}}
+@keyframes pageFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#main-content{position:relative;z-index:1;animation:pageFadeIn .6s cubic-bezier(.22,1,.36,1) both}
+.lamp-navbar{position:fixed;top:1.2rem;left:50%;transform:translateX(-50%);z-index:1000}
+.lamp-navbar-inner{position:relative;display:flex;gap:2px;padding:6px;border-radius:40px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(16px) saturate(180%)}
+.lamp-slider{position:absolute;top:6px;bottom:6px;border-radius:30px;background:rgba(255,255,255,.08);transition:left .35s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1);z-index:0}
+.lamp-glow{position:absolute;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);box-shadow:0 0 16px 2px var(--primary);transition:left .35s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1);z-index:2}
+.lamp-nav-item{position:relative;z-index:1;display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:30px;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.55);transition:color .25s;white-space:nowrap;cursor:pointer}
+.lamp-nav-item:hover,.lamp-nav-item.active{color:#fff}
+.lamp-nav-icon{display:flex}
+@media(max-width:820px){.lamp-nav-text{display:none}.lamp-nav-item{padding:9px 12px}}
+.music-btn-wrap{position:fixed;top:4.6rem;right:2rem;z-index:9999;width:46px;height:46px;cursor:pointer}
+@media(min-width:1024px){.music-btn-wrap{right:4rem}}
+.music-btn-wrap .orb{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 30%,rgba(var(--primary-rgb),.9),rgba(var(--accent-rgb),.7));box-shadow:0 4px 20px rgba(var(--primary-rgb),.4)}
+.music-btn-wrap .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.music-btn-wrap .eq .bar{width:2.5px;background:#fff;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.music-btn-wrap .eq .bar:nth-child(1){height:60%}.music-btn-wrap .eq .bar:nth-child(2){height:100%;animation-delay:.2s}.music-btn-wrap .eq .bar:nth-child(3){height:40%;animation-delay:.4s}.music-btn-wrap .eq .bar:nth-child(4){height:80%;animation-delay:.1s}.music-btn-wrap .eq .bar:nth-child(5){height:55%;animation-delay:.3s}
+@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.music-btn-wrap.paused .eq{opacity:.35}.music-btn-wrap.paused .eq .bar{animation-play-state:paused}
+.page{display:none}.page.active{display:block}
+.space-hero{padding:9rem 1.5rem 3rem;text-align:center}
+.space-hero-inner{max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1.6rem}
+.space-badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:30px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);font-size:.82rem;color:rgba(255,255,255,.7)}
+.space-badge-chip{background:linear-gradient(135deg,#7C3AED,#F43F5E);color:#fff;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.7rem;padding:3px 10px;border-radius:20px}
+.space-headline{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.space-headline .accent-glow{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 24px rgba(var(--primary-rgb),.5))}
+.cyber-sub{display:block;font-size:.9rem;font-weight:400;color:rgba(255,255,255,.5);margin-top:.9rem;letter-spacing:.3em;text-transform:uppercase}
+.space-sub{max-width:560px;font-size:1.02rem;line-height:1.7;color:rgba(255,255,255,.55)}
+.space-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.space-btn-primary,.space-btn-ghost{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:30px;font-size:.92rem;font-weight:600;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.space-btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;box-shadow:0 6px 24px rgba(var(--primary-rgb),.4)}
+.space-btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(var(--primary-rgb),.55)}
+.space-btn-primary svg{width:16px;height:16px}
+.space-btn-ghost{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff}
+.space-btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.space-btn-ghost svg{width:14px;height:14px;fill:#fff}
+.space-stats{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+.space-stat-card{display:flex;align-items:center;gap:14px;padding:16px 22px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px)}
+.space-stat-icon{width:34px;height:34px;color:var(--accent)}
+.space-stat-value{font-size:1.5rem;font-weight:700}.space-stat-label{font-size:.78rem;color:rgba(255,255,255,.45)}
+.space-partners{margin-top:3rem;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.space-partners-chip{padding:8px 18px;border-radius:30px;font-size:.82rem;color:rgba(255,255,255,.55);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);text-align:center}
+.marquee-wrap{position:relative;width:100%;max-width:820px;overflow:hidden;padding:8px 0;margin:0 auto}
+.marquee-fade-left,.marquee-fade-right{position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.marquee-fade-left{left:0;background:linear-gradient(to right,#0a0a0a,transparent)}
+.marquee-fade-right{right:0;background:linear-gradient(to left,#0a0a0a,transparent)}
+.marquee-track{display:flex;align-items:center;white-space:nowrap;width:max-content;animation:marqueeLeft 30s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marqueeLeft{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{display:inline-flex;align-items:center;gap:8px;padding:6px 20px;border-right:1px solid rgba(255,255,255,.06)}
+.marquee-name{font-size:.82rem;font-weight:500;color:rgba(255,255,255,.4);transition:color .2s}
+.marquee-item:hover .marquee-name{color:rgba(255,255,255,.85)}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.sec-head h2{font-size:1.35rem;font-weight:700;display:flex;align-items:center;gap:10px}
+.latest-badge{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff}
+.seeall{font-size:.85rem;color:var(--accent);font-weight:600;cursor:pointer}.seeall:hover{text-decoration:underline}
+.latest-strip-section{max-width:1200px;margin:4rem auto 0;padding:0 1.5rem}
+.latest-strip{overflow-x:auto;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+.latest-strip::-webkit-scrollbar{height:6px}.latest-strip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:6px}
+.latest-track{display:flex;gap:16px;width:max-content}
+.grid-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.latest-card{border-radius:16px;overflow:hidden;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);transition:transform .25s,border-color .25s,box-shadow .25s}
+.latest-track .latest-card{width:210px;flex-shrink:0}
+.latest-card:hover{transform:translateY(-4px);border-color:rgba(var(--primary-rgb),.5);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.latest-card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#151515}
+.latest-card-img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.latest-card:hover .latest-card-img{transform:scale(1.06)}
+.latest-card-ph{width:100%;height:100%;align-items:center;justify-content:center;font-size:2.4rem}
+.latest-card-plat{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:.68rem;font-weight:600;border:1px solid}
+.latest-card-new,.latest-card-tag{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:20px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px)}
+.latest-card-new i{color:var(--accent);font-style:normal}
+.latest-card-body{padding:12px 14px}
+.latest-card-name{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.latest-card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.latest-card-price-muted{font-size:.8rem;color:rgba(255,255,255,.45)}
+.latest-card-buy{font-size:.8rem;font-weight:600;color:var(--accent)}
+.section-title{text-align:center;padding-top:8rem}
+.section-title h1{font-size:2.2rem;font-weight:700}
+.section-title p{color:rgba(255,255,255,.45);margin-top:.5rem}
+.hiw{max-width:1000px;margin:3rem auto 0;padding:2rem 1.5rem;text-align:center}
+.hiw-steps{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:stretch}
+.hiw-step{flex:1;min-width:220px;padding:28px 22px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);text-align:left}
+.hiw-step .hiw-emoji{font-size:2rem}.hiw-step h3{font-size:1.1rem;margin:12px 0 6px}
+.hiw-step p{color:rgba(255,255,255,.5);font-size:.9rem;line-height:1.6}
+.platform-tabs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:2rem auto 30px;max-width:900px;padding:0 1rem}
+.ptab{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 24px 12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.02);cursor:pointer;transition:all .2s;min-width:96px}
+.ptab:hover{border-color:rgba(var(--primary-rgb),.4);background:rgba(255,255,255,.05)}
+.ptab.active{border-color:#ffd54a;box-shadow:0 0 0 1px #ffd54a,0 0 22px rgba(255,213,74,.25);background:rgba(255,213,74,.06)}
+.ptab-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:rgba(255,255,255,.06)}
+.ptab-name{font-size:.92rem;font-weight:600}
+.ptab-sub{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.4)}
+.ptab.active .ptab-sub{color:#ffd54a}
+.guide-card{max-width:1000px;margin:0 auto 4rem;padding:34px;border-radius:20px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(16px)}
+.guide-content{display:none}.guide-content.active{display:block;animation:pageFadeIn .4s both}
+.guide-content h3{font-size:1.5rem;font-weight:700;padding-left:14px;border-left:4px solid var(--primary);margin-bottom:22px}
+.guide-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.guide-list li{position:relative;padding-left:30px;color:rgba(255,255,255,.75);line-height:1.6;font-size:.95rem}
+.guide-list li::before{content:'\203A';position:absolute;left:8px;top:-1px;color:var(--accent);font-size:1.2rem;font-weight:700}
+.guide-list li strong{color:#fff}.guide-list li a{color:#66c0f4;text-decoration:underline}
+.guide-box{margin-top:26px;padding:20px 22px;border-radius:14px}
+.guide-box h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.guide-warnings{background:rgba(255,193,7,.06);border:1px solid rgba(255,193,7,.18)}
+.guide-warnings h4{color:#ffc107}
+.guide-errors{background:rgba(244,63,94,.06);border:1px solid rgba(244,63,94,.18)}
+.guide-errors h4{color:#f43f5e}
+.site-footer{position:relative;margin-top:5rem;padding:0 1rem 2rem}
+.sfn-glass{position:relative;max-width:1100px;margin:0 auto;border-radius:20px;background:rgba(255,255,255,.025);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.08);padding:40px}
+.sfn-glass::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
+.sfn-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.06)}
+@media(max-width:760px){.sfn-inner{grid-template-columns:1fr;gap:28px}}
+@media(max-width:640px){.dash-grid{grid-template-columns:1fr 1fr}#admin-view-dashboard>div:last-child{grid-template-columns:1fr!important}.settings-row{flex-direction:column}.settings-row input{min-width:auto;width:100%}.batch-row{flex-direction:column}}
+@media(min-width:641px) and (max-width:900px){.dash-grid{grid-template-columns:repeat(2,1fr)}}
+.sfn-brand{font-size:1.5rem;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sfn-desc{margin-top:12px;color:rgba(255,255,255,.5);font-size:.88rem;line-height:1.7;max-width:340px}
+.sfn-col h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.4);margin-bottom:14px}
+.sfn-col a{display:block;color:rgba(255,255,255,.65);font-size:.9rem;margin-bottom:10px;cursor:pointer}
+.sfn-col a:hover{color:#fff}
+.sfn-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;font-size:.82rem;color:rgba(255,255,255,.4)}
+.sfn-tags{display:flex;gap:14px}
+.sfn-blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:-1}
+.sfn-blob-left{width:400px;height:400px;top:-120px;left:10%;background:rgba(99,102,241,.08)}
+.sfn-blob-right{width:350px;height:350px;bottom:-100px;right:10%;background:rgba(34,211,238,.06)}
+.admin-wrap{max-width:1100px;margin:2rem auto 4rem;padding:0 1.5rem}
+.admin-card{padding:32px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.admin-input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);color:#fff;font-size:.92rem;font-family:inherit;outline:none}
+.admin-input:focus{border-color:var(--primary)}
+.admin-lbl{display:block;font-size:.78rem;color:rgba(255,255,255,.5);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.admin-tabs{display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.admin-tab{padding:10px 20px;border-radius:12px;font-size:.9rem;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:rgba(255,255,255,.6);transition:all .2s}
+.admin-tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.admin-tab.active{color:#fff;border-color:rgba(var(--primary-rgb),.5);background:rgba(var(--primary-rgb),.12)}
+.admin-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;color:var(--accent);letter-spacing:.02em}
+.admin-pill-used{padding:2px 9px;border-radius:20px;font-size:.68rem;font-weight:700;background:rgba(244,63,94,.15);color:#f43f5e;border:1px solid rgba(244,63,94,.3)}
+.admin-pill-active{padding:2px 9px;border-radius:20px;font-size:.68rem;font-weight:700;background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.3)}
+.admin-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.admin-stat{padding:9px 16px;border-radius:10px;background:rgba(var(--primary-rgb),.12);border:1px solid rgba(var(--primary-rgb),.3);font-size:.9rem}
+.admin-stat b{color:var(--accent)}
+.admin-btn{padding:9px 16px;border-radius:10px;font-size:.85rem;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;white-space:nowrap;transition:transform .15s}
+.admin-btn:hover{transform:translateY(-1px)}
+.admin-btn.ghost{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff}
+.admin-btn.ghost:hover{background:rgba(255,255,255,.1)}
+.admin-table-wrap{border-radius:16px;border:1px solid rgba(255,255,255,.08);overflow:hidden;background:rgba(255,255,255,.02)}
+.admin-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.admin-table th{text-align:left;padding:14px 16px;background:rgba(255,255,255,.04);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.5);font-weight:600}
+.admin-table td{padding:10px 16px;border-top:1px solid rgba(255,255,255,.05);vertical-align:middle}
+.admin-table tr:hover td{background:rgba(255,255,255,.02)}
+.admin-thumb{width:52px;height:30px;object-fit:cover;border-radius:6px;background:#151515}
+.admin-plat-pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.7rem;font-weight:600;border:1px solid}
+.admin-mini{padding:6px 12px;border-radius:8px;font-size:.78rem;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;margin-right:6px}
+.admin-mini.del{color:#f43f5e;border-color:rgba(244,63,94,.3)}
+.admin-mini:hover{background:rgba(255,255,255,.1)}
+.admin-modal{display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+.admin-modal.open{display:flex}
+.admin-modal-box{width:100%;max-width:460px;max-height:90vh;overflow-y:auto;padding:30px;border-radius:20px;background:#111;border:1px solid rgba(255,255,255,.12)}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:24px}
+.dash-card{padding:22px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);position:relative;overflow:hidden}
+.dash-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--accent));opacity:.6}
+.dash-card-icon{font-size:1.8rem;margin-bottom:10px;display:block}
+.dash-card-val{font-size:2rem;font-weight:700;line-height:1}
+.dash-card-label{font-size:.8rem;color:rgba(255,255,255,.45);margin-top:6px}
+.dash-card-sub{font-size:.75rem;color:rgba(255,255,255,.35);margin-top:2px}
+.dash-bar-wrap{height:6px;border-radius:6px;background:rgba(255,255,255,.06);margin-top:14px;overflow:hidden}
+.dash-bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .6s cubic-bezier(.22,1,.36,1)}
+.log-list{display:flex;flex-direction:column;gap:8px;max-height:400px;overflow-y:auto;padding-right:6px}
+.log-list::-webkit-scrollbar{width:4px}.log-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+.log-item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);font-size:.85rem}
+.log-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.log-dot.add{background:#22c55e}.log-dot.del{background:#f43f5e}.log-dot.use{background:#ffc107}.log-dot.edit{background:var(--primary)}.log-dot.login{background:var(--accent)}.log-dot.settings{background:#a78bfa}
+.log-text{flex:1;color:rgba(255,255,255,.7);line-height:1.5}
+.log-text b{color:#fff;font-weight:600}
+.log-time{color:rgba(255,255,255,.3);font-size:.75rem;white-space:nowrap;margin-top:3px}
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.filter-pill{padding:6px 14px;border-radius:20px;font-size:.78rem;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:rgba(255,255,255,.5);transition:all .2s}
+.filter-pill:hover{color:#fff;background:rgba(255,255,255,.08)}
+.filter-pill.active{color:#fff;border-color:rgba(var(--primary-rgb),.5);background:rgba(var(--primary-rgb),.15)}
+.batch-row{display:flex;gap:8px;align-items:flex-end;margin-top:16px;padding:16px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06)}
+.batch-row label{font-size:.75rem;color:rgba(255,255,255,.45);display:block;margin-bottom:4px}
+.batch-row input,.batch-row select{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);color:#fff;font-size:.85rem;font-family:inherit;outline:none}
+.batch-row input:focus,.batch-row select:focus{border-color:var(--primary)}
+.settings-section{padding:24px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);margin-bottom:16px}
+.settings-section h3{font-size:1.1rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.settings-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.settings-row label{font-size:.78rem;color:rgba(255,255,255,.5);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.settings-row input{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);color:#fff;font-size:.9rem;font-family:inherit;outline:none;min-width:200px}
+.settings-row input:focus{border-color:var(--primary)}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:12px;background:rgba(34,197,94,.9);color:#fff;font-size:.88rem;font-weight:600;z-index:200000;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="macc" aria-hidden="true"><div class="mh"></div><div class="mh"></div><div class="mh"></div><div class="mv"></div><div class="mv"></div><div class="mv"></div></div>
+<canvas id="mbg" aria-hidden="true"></canvas>
+
+<header class="lamp-navbar"><div class="lamp-navbar-inner">
+  <span class="lamp-slider" id="lamp-slider"></span><span class="lamp-glow" id="lamp-glow"></span>
+  <div class="lamp-nav-item active" data-page="home"><span class="lamp-nav-text">Ana Sayfa</span><span class="lamp-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span></div>
+  <div class="lamp-nav-item" data-page="products"><span class="lamp-nav-text">Ürünler</span><span class="lamp-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span></div>
+  <div class="lamp-nav-item" data-page="sss"><span class="lamp-nav-text">SSS</span><span class="lamp-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span></div>
+  <div class="lamp-nav-item" data-page="howto"><span class="lamp-nav-text">Nasıl Kullanılır</span><span class="lamp-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span></div>
+  <div class="lamp-nav-item" data-page="verify"><span class="lamp-nav-text">Anahtar Doğrula</span><span class="lamp-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span></div>
+  <div class="lamp-nav-item" data-page="admin"><span class="lamp-nav-text">Yönetim</span><span class="lamp-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span></div>
+</div></header>
+
+<div class="music-btn-wrap paused" id="music-btn" role="button" tabindex="0"><span class="orb"><span class="eq"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></span></span></div>
+
+<div id="main-content">
+
+  <div class="page active" id="page-home">
+    <section class="space-hero">
+      <div class="space-hero-inner">
+        <div class="space-badge"><span class="space-badge-chip">Yeni</span><span>Anında teslimat · Güvenli dijital mağaza</span></div>
+        <h1 class="space-headline">Dijital <span class="accent-glow">Oyun</span> Anahtarları<span class="cyber-sub">evrenin ötesinde</span></h1>
+        <p class="space-sub">Oyun anahtarlarını kolayca satın al, anında teslim al. Güvenli altyapı, hızlı doğrulama ve 7/24 aktif sistem — oyun dünyasına tek tıkla ulaş.</p>
+        <div class="space-ctas">
+          <div class="space-btn-primary" data-goto="verify">Anahtar Doğrula<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
+          <div class="space-btn-ghost" data-goto="products"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>Ürünleri Gör</div>
+        </div>
+        <div class="space-stats">
+          <div class="space-stat-card"><svg class="space-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><div class="space-stat-value">10.000</div><div class="space-stat-label">Kişi bize güvendi</div></div></div>
+          <div class="space-stat-card"><svg class="space-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><div><div class="space-stat-value" id="stat-count">56</div><div class="space-stat-label">Aktif ürün</div></div></div>
+        </div>
+      </div>
+      <div class="space-partners">
+        <span class="space-partners-chip">Dünyanın en popüler platformlarına ait dijital kodlar anında teslimatla!</span>
+        <div class="marquee-wrap"><div class="marquee-fade-left"></div><div class="marquee-fade-right"></div><div class="marquee-track" id="marquee"></div></div>
+      </div>
+    </section>
+
+    <section class="latest-strip-section">
+      <div class="sec-head"><h2>🆕 Son Eklenen Ürünler <span class="latest-badge">Yeni</span></h2><span class="seeall" data-goto="products">Tümünü gör →</span></div>
+      <div class="latest-strip"><div class="latest-track" id="latest-track"></div></div>
+    </section>
+
+    <section class="hiw">
+      <h2 style="font-size:1.9rem;font-weight:700;margin-bottom:.4rem">Nasıl çalışır?</h2>
+      <p style="color:rgba(255,255,255,.45);margin-bottom:2.2rem">3 adımda hesabınıza erişin</p>
+      <div class="hiw-steps">
+        <div class="hiw-step"><div class="hiw-emoji">🛒</div><h3>Satın Al</h3><p>Ürünü seçin ve anahtarınızı alın.</p></div>
+        <div class="hiw-step"><div class="hiw-emoji">🔑</div><h3>Doğrula</h3><p>Anahtarı doğrulama sayfasına girin.</p></div>
+        <div class="hiw-step"><div class="hiw-emoji">🎮</div><h3>Oyna</h3><p>Bilgileri kopyalayın ve oyuna başlayın.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="page" id="page-products">
+    <div class="section-title"><h1>Ürünler</h1><p>Tüm dijital oyun anahtarları ve hesaplar</p></div>
+    <div class="grid-track" id="products-grid" style="margin-top:2.5rem"></div>
+  </div>
+
+  <div class="page" id="page-sss">
+    <div class="section-title"><h1>Sıkça Sorulan Sorular</h1><p>Aklına takılanları buradan bul</p></div>
+    <div class="hiw" id="faq-wrap" style="max-width:820px;text-align:left"></div>
+  </div>
+
+  <div class="page" id="page-howto">
+    <div class="section-title"><h1>Nasıl Kullanılır?</h1><p>Talimatlarını görmek istediğiniz platformu seçin</p></div>
+    <div class="platform-tabs" id="platform-tabs"></div>
+    <div class="guide-card"><div id="guide-body"></div></div>
+  </div>
+
+  <div class="page" id="page-verify">
+    <div class="section-title"><h1>Anahtar Doğrula</h1><p>Anahtarını girerek hesap bilgilerine ulaş</p></div>
+    <div class="hiw" style="max-width:520px">
+      <div style="padding:34px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)">
+        <input id="verify-input" placeholder="Örn: XENT-XXXX-XXXX" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);color:#fff;font-size:1rem;text-align:center;letter-spacing:.05em">
+        <div class="space-btn-primary" id="verify-btn" style="width:100%;justify-content:center;margin-top:16px">Doğrula</div>
+        <p id="verify-msg" style="margin-top:16px;color:rgba(255,255,255,.5);font-size:.88rem;min-height:20px"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-admin">
+    <div class="section-title"><h1>Yönetim Paneli</h1><p>mgshopp ürün yönetimi</p></div>
+
+    <div id="admin-login" class="admin-wrap" style="max-width:420px">
+      <div class="admin-card">
+        <h3 style="margin-bottom:16px">🔒 Giriş</h3>
+        <input id="admin-pass" type="password" placeholder="Şifre" class="admin-input">
+        <div class="space-btn-primary" id="admin-login-btn" style="width:100%;justify-content:center;margin-top:14px">Giriş Yap</div>
+        <p id="admin-login-msg" style="margin-top:12px;color:#f43f5e;font-size:.85rem;min-height:18px"></p>
+        <p style="margin-top:8px;color:rgba(255,255,255,.35);font-size:.78rem">Varsayılan şifre: <b>admin123</b></p>
+      </div>
+    </div>
+
+    <div id="admin-panel" class="admin-wrap" style="display:none">
+      <div class="admin-tabs">
+        <div class="admin-tab active" data-view="dashboard">📊 Dashboard</div>
+        <div class="admin-tab" data-view="products">📦 Ürünler</div>
+        <div class="admin-tab" data-view="keys">🔑 Anahtarlar</div>
+        <div class="admin-tab" data-view="logs">📋 Günlük</div>
+        <div class="admin-tab" data-view="settings">⚙️ Ayarlar</div>
+        <div style="flex:1"></div>
+        <div class="admin-btn ghost" id="admin-logout">Çıkış</div>
+      </div>
+
+      <!-- DASHBOARD VIEW -->
+      <div id="admin-view-dashboard">
+        <div class="dash-grid" id="dash-cards"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="settings-section" style="margin-bottom:0">
+            <h3>📈 Platform Durumu</h3>
+            <div id="dash-platforms"></div>
+          </div>
+          <div class="settings-section" style="margin-bottom:0">
+            <h3>🕐 Son Aktiviteler</h3>
+            <div id="dash-recent" class="log-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS VIEW -->
+      <div id="admin-view-products" style="display:none">
+        <div class="admin-toolbar">
+          <div class="admin-stat"><b id="admin-count">0</b> ürün</div>
+          <div style="flex:1"></div>
+          <input id="admin-search" class="admin-input" style="max-width:240px;margin:0" placeholder="🔍 Ürün ara...">
+          <div class="admin-btn" id="admin-add">+ Yeni Ürün</div>
+          <div class="admin-btn ghost" id="admin-export">⬇ Dışa Aktar</div>
+          <div class="admin-btn ghost" id="admin-import-btn">⬆ İçe Aktar</div>
+          <input type="file" id="admin-import" accept="application/json" style="display:none">
+          <div class="admin-btn ghost" id="admin-reset">↺ Sıfırla</div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table"><thead><tr><th style="width:64px">Görsel</th><th>Ad</th><th style="width:120px">Platform</th><th style="width:100px">Fiyat</th><th style="width:100px">Rozet</th><th style="width:130px">İşlem</th></tr></thead>
+          <tbody id="admin-rows"></tbody></table>
+        </div>
+      </div>
+
+      <!-- KEYS VIEW -->
+      <div id="admin-view-keys" style="display:none">
+        <div class="filter-pills" id="key-filters">
+          <div class="filter-pill active" data-filter="all">Tümü</div>
+          <div class="filter-pill" data-filter="active">Aktif</div>
+          <div class="filter-pill" data-filter="used">Kullanıldı</div>
+        </div>
+        <div class="admin-toolbar">
+          <div class="admin-stat"><b id="admin-key-count">0</b> anahtar</div>
+          <div style="flex:1"></div>
+          <input id="admin-key-search" class="admin-input" style="max-width:240px;margin:0" placeholder="🔍 Anahtar / oyun ara...">
+          <div class="admin-btn" id="admin-key-add">+ Yeni Anahtar</div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table"><thead><tr><th style="width:190px">Anahtar</th><th>Oyun</th><th>Kullanıcı</th><th>Şifre</th><th style="width:90px">Durum</th><th style="width:160px">İşlem</th></tr></thead>
+          <tbody id="admin-key-rows"></tbody></table>
+        </div>
+      </div>
+
+      <!-- LOGS VIEW -->
+      <div id="admin-view-logs" style="display:none">
+        <div class="admin-toolbar">
+          <div class="admin-stat"><b id="admin-log-count">0</b> kayıt</div>
+          <div style="flex:1"></div>
+          <input id="admin-log-search" class="admin-input" style="max-width:240px;margin:0" placeholder="🔍 Günlük ara...">
+          <div class="admin-btn ghost" id="admin-log-clear">🗑️ Temizle</div>
+        </div>
+        <div class="log-list" id="admin-log-list" style="max-height:600px"></div>
+      </div>
+
+      <!-- SETTINGS VIEW -->
+      <div id="admin-view-settings" style="display:none">
+        <div class="settings-section">
+          <h3>🔒 Şifre Değiştir</h3>
+          <div class="settings-row">
+            <div><label>Mevcut Şifre</label><input id="s-old-pass" type="password" placeholder="Mevcut şifre"></div>
+            <div><label>Yeni Şifre</label><input id="s-new-pass" type="password" placeholder="Yeni şifre"></div>
+            <div><label>Tekrar</label><input id="s-new-pass2" type="password" placeholder="Yeni şifre tekrar"></div>
+            <div class="admin-btn" id="s-pass-save" style="margin-bottom:2px">Kaydet</div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>🏠 Site Ayarları</h3>
+          <div class="settings-row">
+            <div><label>Site Başlığı</label><input id="s-site-title" placeholder="mgshopp"></div>
+            <div><label>Hoşgeldin Mesajı</label><input id="s-site-hero" placeholder="Dijital Oyun Anahtarları"></div>
+            <div class="admin-btn" id="s-site-save" style="margin-bottom:2px">Kaydet</div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>⚠️ Tehlikeli Bölge</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <div class="admin-btn ghost" id="s-clear-keys" style="color:#f43f5e;border-color:rgba(244,63,94,.3)">Tüm Anahtarları Sil</div>
+            <div class="admin-btn ghost" id="s-clear-logs" style="color:#ffc107;border-color:rgba(255,193,7,.3)">Günlükleri Temizle</div>
+            <div class="admin-btn ghost" id="s-export-all" style="color:var(--accent);border-color:rgba(6,182,212,.3)">Tüm Veriyi Dışa Aktar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- edit modal -->
+    <div id="admin-modal" class="admin-modal"><div class="admin-modal-box">
+      <h3 id="modal-title" style="margin-bottom:18px">Ürün Ekle</h3>
+      <label class="admin-lbl">Ürün Adı</label><input id="f-name" class="admin-input" placeholder="Örn: Cyberpunk 2077">
+      <label class="admin-lbl">Platform</label>
+      <select id="f-plat" class="admin-input">
+        <option value="Steam|#0073ff">Steam</option>
+        <option value="Xbox|#107c10">Xbox</option>
+        <option value="Epic Games|#8a8a8a">Epic Games</option>
+        <option value="Microsoft Store|#0078d4">Microsoft Store</option>
+        <option value="Rockstar|#f5a623">Rockstar</option>
+        <option value="Battle.net|#3fa9f5">Battle.net</option>
+        <option value="Ubisoft Connect|#cccccc">Ubisoft Connect</option>
+        <option value="EA App|#ff5c5c">EA App</option>
+        <option value="Minecraft|#b68550">Minecraft</option>
+        <option value="Windows|#6366f1">Windows</option>
+      </select>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1"><label class="admin-lbl">Görsel URL</label><input id="f-img" class="admin-input" placeholder="https://..."></div>
+        <div style="width:140px"><label class="admin-lbl">Fiyat (₺)</label><input id="f-price" class="admin-input" type="number" placeholder="0.00" min="0" step="0.01"></div>
+      </div>
+      <label class="admin-lbl">Rozet</label>
+      <select id="f-tag" class="admin-input">
+        <option value="">— Yok —</option>
+        <option value="NEW">✦ NEW</option>
+        <option value="✨ Yeni">✨ Yeni</option>
+        <option value="★ Öne Çıkan">★ Öne Çıkan</option>
+        <option value="⭐ Popüler">⭐ Popüler</option>
+        <option value="🔥 İndirim">🔥 İndirim</option>
+      </select>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <div class="space-btn-primary" id="modal-save" style="flex:1;justify-content:center">Kaydet</div>
+        <div class="admin-btn ghost" id="modal-cancel">İptal</div>
+      </div>
+    </div></div>
+
+    <!-- key modal -->
+    <div id="key-modal" class="admin-modal"><div class="admin-modal-box">
+      <h3 id="key-modal-title" style="margin-bottom:18px">Anahtar Oluştur</h3>
+      <div style="display:flex;gap:10px">
+        <div style="flex:2"><label class="admin-lbl">Anahtar Kodu (1 adet üretirken girilir)</label>
+        <div style="display:flex;gap:8px">
+          <input id="k-code" class="admin-input" placeholder="MG-XXXX-XXXX-XXXX">
+          <div class="admin-btn ghost" id="k-gen" style="white-space:nowrap">🎲 Üret</div>
+        </div></div>
+        <div style="flex:1"><label class="admin-lbl">Adet</label>
+        <input id="k-count" class="admin-input" type="number" value="1" min="1" max="100"></div>
+      </div>
+      <p style="font-size:.75rem;color:rgba(255,255,255,.35);margin-top:6px">Adet 1'den fazlaysa kod otomatik üretilir, girilen kod yok sayılır.</p>
+      <label class="admin-lbl">Oyun / Ürün</label>
+      <select id="k-product" class="admin-input"></select>
+      <label class="admin-lbl">Hesap Kullanıcı Adı / Mail</label><input id="k-user" class="admin-input" placeholder="ornek@mail.com">
+      <label class="admin-lbl">Hesap Şifresi</label><input id="k-pass" class="admin-input" placeholder="hesap şifresi">
+      <label class="admin-lbl">Not (opsiyonel)</label><input id="k-note" class="admin-input" placeholder="ör: Steam - çevrimdışı oyna">
+      <div id="k-multi-result" style="display:none;margin-top:14px;padding:14px;border-radius:12px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);font-size:.85rem;max-height:180px;overflow-y:auto"></div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <div class="space-btn-primary" id="key-save" style="flex:1;justify-content:center">Kaydet</div>
+        <div class="admin-btn ghost" id="key-cancel">İptal</div>
+      </div>
+    </div></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="sfn-blob sfn-blob-left"></div><div class="sfn-blob sfn-blob-right"></div>
+    <div class="sfn-glass">
+      <div class="sfn-inner">
+        <div><div class="sfn-brand">mgshopp</div><p class="sfn-desc">Müşterilerimize dijital oyun anahtarları ve hesap hizmetleri sunan güvenilir bir platformdur. 7/24 aktif sistemimizle anında teslimat sağlıyoruz.</p></div>
+        <div class="sfn-col"><h4>Mağaza</h4><a data-goto="products">Ürünler</a><a data-goto="verify">Anahtar Doğrula</a><a data-goto="sss">SSS</a></div>
+        <div class="sfn-col"><h4>Destek</h4><a data-goto="sss">Sık Sorulan Sorular</a><a data-goto="howto">Nasıl Kullanılır</a><a>Discord</a></div>
+      </div>
+      <div class="sfn-bottom"><span>&copy; 2026 mgshopp. Tüm hakları saklıdır.</span><span class="sfn-tags"><span>🔒 Güvenli</span><span>⚡ Anında</span><span>💬 7/24</span></span></div>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var PRODUCTS=[["MECCHA CHAMELEON", "Steam", "#0073ff", "https://play-lh.googleusercontent.com/F2QmirJcFcHykDJZkqIu1nFzKXyn1QwYt1ttK1CELf-FEKiJuI8xgaf36zm9NOossIccuaGhx7LuHWbdtfKV0Q", "✨ Yeni"], ["Forza Horizan 6 Premium", "Xbox", "#107c10", "https://media.tenor.com/Auaan8-oKlYAAAAd/forza-horizon-6-toyota-gr-gt.gif", "✨ Yeni"], ["Minecraft Premium", "Microsoft Store", "#0078d4", "https://img.gamesatis.com/categories/images/21364/minecraft-hesap-satisi-6159.jpg", "★ Öne Çıkan"], ["Microsoft Flight Simulator 2024", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/cd7cd72540d2c00dcecbba78521a4387.jpg", "NEW"], ["Cities Skylines (Microsoft)", "Xbox", "#107c10", "https://cdn.akamai.steamstatic.com/steam/apps/255710/header.jpg", "NEW"], ["Dead by Daylight", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/e094a58c3495647287f75da5f6a7f6f3.jpg", "NEW"], ["Little Nightmares", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/393ca095fe6861771123648b9ddbdf43.jpg", "NEW"], ["ARK Ultimate", "Xbox", "#107c10", "https://store-images.s-microsoft.com/image/apps.52261.14624535533178035.dd996182-c788-4a1e-894e-493c31d70096.6bdc58c3-9d81-4a96-a5f4-0e44bd44472b", "NEW"], ["Among Us", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/09246ffb824ca2c5bc47a64cb302d3cb.jpg", "NEW"], ["Human Fall Flat", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/70c0b5e5b68e41888d6b236481f6e86b.jpg", "NEW"], ["NBA 2K26", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/f18403b352e777fe53f70caec9993a88.jpg", "NEW"], ["Football Manager 2026", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/bf54172ea0a23486e507b7b625b8c7ae.jpg", "NEW"], ["Subnautica 2", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/722631d2ff074cff63e03599806c29fc.jpg", "NEW"], ["Escape the Backrooms", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/c252a7ef37aeb84a8a9679f19b413f22.jpg", "NEW"], ["Pragmata Deluxe Edition", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/2c655140a81f8a27d57576e3bf76fb90.jpg", "NEW"], ["Dying Light The Beast", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/239140/header.jpg", "NEW"], ["Rise of the Ronin", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/2445980/header.jpg", "NEW"], ["It Takes Two", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/84d8df6932e202152767f7579f32c613.jpg", "NEW"], ["The Last of Us Part I", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/1888930/header.jpg", "NEW"], ["EA FC 24", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/65a6e85b2c168a74f0e737a2051e0623.jpg", "NEW"], ["Outlast 2", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/0e44b6bfd005143da5862c20405e6bf1.jpg", "NEW"], ["Assassin's Creed Origins", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/92a5d56731582f082f64d5dbd367c3fc.jpg", "NEW"], ["Devil May Cry 5", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/84bac0d19371a626d1ec02e402b1496c.jpg", "NEW"], ["REPO", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/9ca4292f040b141fd182d5028f27e503.jpg", "NEW"], ["Black Myth Wukong", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/9130e5ada60abd2e13efb19571cede1d.jpg", "NEW"], ["Rematch", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/b88357d046ba1f1a3419f97551a419cd.jpg", "NEW"], ["Far Cry 6", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/2369390/header.jpg", "NEW"], ["Dying Light", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/795ced384fdcad15310b46841a6f145c.jpg", "NEW"], ["Dying Light 2 Stay Human", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/534380/header.jpg", "NEW"], ["Euro Truck Simulator 2", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/227300/header.jpg", "NEW"], ["Forza Horizon 4", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/ab704bd383ad12c1e7f6bcaa0da165b0.jpg", "NEW"], ["Forza Horizon 5", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/6abd5c03e1414f4600add2d7956bb442.jpg", "NEW"], ["Grand Theft Auto V", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg", "NEW"], ["God of War Ragnarok", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/fd93fd1de50e084dd7d3b0b9f6950450.jpg", "NEW"], ["God of War", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/72d0eaa80cc3412fda4a133ca1f884e8.jpg", "NEW"], ["Hogwarts Legacy Deluxe", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/990080/header.jpg", "NEW"], ["Marvel Spider-Man Miles Morales", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/d1c6c32f56734ae5d3b148b6a89eb67f.jpg", "NEW"], ["Marvel Spider-Man Remastered", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/1817070/header.jpg", "NEW"], ["Marvel Spider-Man 2", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/2572510b22e85f491270becf2fc166f7.jpg", "NEW"], ["Red Dead Redemption 2", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/3940304b536796dcc176aa83203a3955.jpg", "NEW"], ["Resident Evil Village", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/da61fe8e5e93df7e3d379918988303e1.jpg", "NEW"], ["Sons of the Forest", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg", "NEW"], ["The Forest", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/b98ee86215125aa5b01966e7891a4cf7.jpg", "NEW"], ["Mount & Blade II Bannerlord", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/4d403ade1ae924d5ab70d7b1339f7726.jpg", "NEW"], ["UNCHARTED™: Hırsızlar Mirası Koleksiyonu", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/7cb17d025e6f1d893fe83e58ed4449bc.jpg", "NEW"], ["Wallpaper Engine", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/431960/header.jpg", "NEW"], ["Cities Skylines 2", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/b550b09e83026f8a11a0354dfc503974.jpg", "NEW"], ["The Last of Us Part II", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/90db797412bd831b8d179af5816ad18f.jpg", "NEW"], ["Death Stranding", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/1c09b16e0c6b7d8dec494f8ae57181c3.jpg", "NEW"], ["Resident Evil Requiem", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/2626100/header.jpg", "NEW"], ["WWE 2K26", "Steam", "#0073ff", "https://store-images.s-microsoft.com/image/apps.49935.14245693243511042.09f19d31-3dab-4c77-8362-732a985c0400.e7a61b76-e9e7-4b84-a7e5-033365ed3488", "NEW"], ["Crimson Desert", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/11eab7be142d22a782ca3f424bbf71aa.jpg", "NEW"], ["007 First Light", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/9cd0f2a7c17876d6721916f09bce496c.jpg", "NEW"], ["Xbox 60 GÜNLÜK", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/513ccd0cf1263e657fd3966f3429586e.jpg", "⭐ Popüler"], ["Ghost of Tsushima Director's Cut", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/25fdaf56f9818e10497f7dc070186bed.jpg", "🔥 Fırsat"], ["90 Gün Xbox Ultimate", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/513ccd0cf1263e657fd3966f3429586e.jpg", "⭐ Popüler"], ["MECCHA CHAMELEON", "Steam", "#0073ff", "https://play-lh.googleusercontent.com/F2QmirJcFcHykDJZkqIu1nFzKXyn1QwYt1ttK1CELf-FEKiJuI8xgaf36zm9NOossIccuaGhx7LuHWbdtfKV0Q", "✨ Yeni"], ["Forza Horizan 6 Premium", "Xbox", "#107c10", "https://media.tenor.com/Auaan8-oKlYAAAAd/forza-horizon-6-toyota-gr-gt.gif", "✨ Yeni"], ["Minecraft Premium", "Microsoft Store", "#0078d4", "https://img.gamesatis.com/categories/images/21364/minecraft-hesap-satisi-6159.jpg", "★ Öne Çıkan"], ["Microsoft Flight Simulator 2024", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/cd7cd72540d2c00dcecbba78521a4387.jpg", "NEW"], ["Cities Skylines (Microsoft)", "Xbox", "#107c10", "https://cdn.akamai.steamstatic.com/steam/apps/255710/header.jpg", "NEW"], ["Dead by Daylight", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/e094a58c3495647287f75da5f6a7f6f3.jpg", "NEW"], ["Little Nightmares", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/393ca095fe6861771123648b9ddbdf43.jpg", "NEW"], ["ARK Ultimate", "Xbox", "#107c10", "https://store-images.s-microsoft.com/image/apps.52261.14624535533178035.dd996182-c788-4a1e-894e-493c31d70096.6bdc58c3-9d81-4a96-a5f4-0e44bd44472b", "NEW"], ["Among Us", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/09246ffb824ca2c5bc47a64cb302d3cb.jpg", "NEW"], ["Human Fall Flat", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/70c0b5e5b68e41888d6b236481f6e86b.jpg", "NEW"], ["NBA 2K26", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/f18403b352e777fe53f70caec9993a88.jpg", "NEW"], ["Football Manager 2026", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/bf54172ea0a23486e507b7b625b8c7ae.jpg", "NEW"], ["Subnautica 2", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/722631d2ff074cff63e03599806c29fc.jpg", "NEW"], ["Escape the Backrooms", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/c252a7ef37aeb84a8a9679f19b413f22.jpg", "NEW"], ["Pragmata Deluxe Edition", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/2c655140a81f8a27d57576e3bf76fb90.jpg", "NEW"], ["Dying Light The Beast", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/239140/header.jpg", "NEW"], ["Rise of the Ronin", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/2445980/header.jpg", "NEW"], ["It Takes Two", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/84d8df6932e202152767f7579f32c613.jpg", "NEW"], ["The Last of Us Part I", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/1888930/header.jpg", "NEW"], ["EA FC 24", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/65a6e85b2c168a74f0e737a2051e0623.jpg", "NEW"], ["Outlast 2", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/0e44b6bfd005143da5862c20405e6bf1.jpg", "NEW"], ["Assassin's Creed Origins", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/92a5d56731582f082f64d5dbd367c3fc.jpg", "NEW"], ["Devil May Cry 5", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/84bac0d19371a626d1ec02e402b1496c.jpg", "NEW"], ["REPO", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/9ca4292f040b141fd182d5028f27e503.jpg", "NEW"], ["Black Myth Wukong", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/9130e5ada60abd2e13efb19571cede1d.jpg", "NEW"], ["Rematch", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/b88357d046ba1f1a3419f97551a419cd.jpg", "NEW"], ["Far Cry 6", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/2369390/header.jpg", "NEW"], ["Dying Light", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/795ced384fdcad15310b46841a6f145c.jpg", "NEW"], ["Dying Light 2 Stay Human", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/534380/header.jpg", "NEW"], ["Euro Truck Simulator 2", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/227300/header.jpg", "NEW"], ["Forza Horizon 4", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/ab704bd383ad12c1e7f6bcaa0da165b0.jpg", "NEW"], ["Forza Horizon 5", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/6abd5c03e1414f4600add2d7956bb442.jpg", "NEW"], ["Grand Theft Auto V", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg", "NEW"], ["God of War Ragnarok", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/fd93fd1de50e084dd7d3b0b9f6950450.jpg", "NEW"], ["God of War", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/72d0eaa80cc3412fda4a133ca1f884e8.jpg", "NEW"], ["Hogwarts Legacy Deluxe", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/990080/header.jpg", "NEW"], ["Marvel Spider-Man Miles Morales", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/d1c6c32f56734ae5d3b148b6a89eb67f.jpg", "NEW"], ["Marvel Spider-Man Remastered", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/1817070/header.jpg", "NEW"], ["Marvel Spider-Man 2", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/2572510b22e85f491270becf2fc166f7.jpg", "NEW"], ["Red Dead Redemption 2", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/3940304b536796dcc176aa83203a3955.jpg", "NEW"], ["Resident Evil Village", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/da61fe8e5e93df7e3d379918988303e1.jpg", "NEW"], ["Sons of the Forest", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg", "NEW"], ["The Forest", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/b98ee86215125aa5b01966e7891a4cf7.jpg", "NEW"], ["Mount & Blade II Bannerlord", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/4d403ade1ae924d5ab70d7b1339f7726.jpg", "NEW"], ["UNCHARTED™: Hırsızlar Mirası Koleksiyonu", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/7cb17d025e6f1d893fe83e58ed4449bc.jpg", "NEW"], ["Wallpaper Engine", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/431960/header.jpg", "NEW"], ["Cities Skylines 2", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/b550b09e83026f8a11a0354dfc503974.jpg", "NEW"], ["The Last of Us Part II", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/90db797412bd831b8d179af5816ad18f.jpg", "NEW"], ["Death Stranding", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/1c09b16e0c6b7d8dec494f8ae57181c3.jpg", "NEW"], ["Resident Evil Requiem", "Steam", "#0073ff", "https://cdn.akamai.steamstatic.com/steam/apps/2626100/header.jpg", "NEW"], ["WWE 2K26", "Steam", "#0073ff", "https://store-images.s-microsoft.com/image/apps.49935.14245693243511042.09f19d31-3dab-4c77-8362-732a985c0400.e7a61b76-e9e7-4b84-a7e5-033365ed3488", "NEW"], ["Crimson Desert", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/11eab7be142d22a782ca3f424bbf71aa.jpg", "NEW"], ["007 First Light", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/9cd0f2a7c17876d6721916f09bce496c.jpg", "NEW"], ["Xbox 60 GÜNLÜK", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/513ccd0cf1263e657fd3966f3429586e.jpg", "⭐ Popüler"], ["Ghost of Tsushima Director's Cut", "Steam", "#0073ff", "https://cdn2.steamgriddb.com/thumb/25fdaf56f9818e10497f7dc070186bed.jpg", "🔥 Fırsat"], ["90 Gün Xbox Ultimate", "Xbox", "#107c10", "https://cdn2.steamgriddb.com/thumb/513ccd0cf1263e657fd3966f3429586e.jpg", "⭐ Popüler"]];
+var GUIDES={"tabs": [["Steam", "Seç"], ["Epic", "Seç"], ["EA App", "Seç"], ["Ubisoft", "Seç"], ["Microsoft", "Seç"], ["FC 26", "Rehber"]], "guides": [{"title": "Steam", "steps": ["İletilen kullanıcı adı ve şifre ile <strong>Steam masaüstü uygulamasına</strong> giriş yapın. <a href=\"https://store.steampowered.com/about/\" target=\"_blank\" style=\"color:#66c0f4;\">(Buraya Tıklayarak İndirebilirsiniz)</a>", "Kod Aktivasyon Sayfasından giriş yapmak için gerekli olan kodu alın.", "Ayarlar sayfasından <strong>Cloud</strong> kısmına gelip tüm tıkları kaldırın.", "Ayarlar sayfasından <strong>Remote Play</strong> kutucuğunun tikini kaldırın.", "Kütüphane kısmından oyunu indirin.", "Çevrimdışı moda alıp oyununuzu oynayabilirsiniz."], "warnings": ["Oyuna giriş yapmadan önce <strong>çevrimdışı modda</strong> olduğunuzdan emin olun.", "Hesaplardan çıkış yaparken <strong>hesap değiştir</strong> diyerek çıkış yapın. Çıkış yap diyerek çıkarsanız kod soracaktır."], "errors": ["<strong>Hata Kodu 50:</strong> Hesaptaki yoğunluktan kaynaklı giriş hatasıdır. 5-10 dakika içinde tekrar giriş yapmayı deneyin.", "\"Yayınla veya Bağlan\" gibi yazı görürseniz sağdaki oktan <strong>\"Bu bilgisayar\"</strong> seçin.", "Hesap bilgileri yanlış veya değiştirildiyse güncel hesap bilgilerine <a href=\"/verify\" style=\"color:#66c0f4;\">Anahtar Doğrula</a> sayfasından ulaşabilirsiniz."]}, {"title": "Epic Games", "steps": ["İletilen mail ve şifre ile Epic Games masaüstü uygulamasına giriş yapın. <a href=\"https://store.epicgames.com/tr/download\" target=\"_blank\" style=\"color:#0078f2;\">(Buraya Tıklayıp İndirebilirsiniz)</a>", "Kod Aktivasyon Sayfasından giriş yapmak için gerekli olan kodu alın.", "Ayarlar sayfasından <strong>Cloud</strong> kısmına gelip tüm tıkları kaldırın.", "Kütüphane kısmından oyunu indirin."], "warnings": ["Hesaplardan çıkış yaparken <strong>hesap değiştir</strong> diyerek çıkış yapın. Çıkış yap diyerek çıkarsanız kod soracaktır."], "errors": []}, {"title": "EA App", "steps": ["İletilen kullanıcı adı ve şifre ile EA App masaüstü uygulamasına giriş yapın. <a href=\"https://www.ea.com/tr-tr/ea-app\" target=\"_blank\" style=\"color:#c34a36;\">(Buraya tıklayıp indirebilirsiniz)</a>", "Kod Aktivasyon Sayfasından giriş yapmak için gerekli olan kodu alın.", "EA Ekranının sol yanından 3 çizgiye basarak <strong>Ayarlar</strong> kısmına gelin. <strong>\"Update games automatically\"</strong> kutucuğunu kapatın.", "Kütüphane kısmından oyunu indirin ve bir defa online başlatın, ana menüye gelince kapatın.", "<strong>Çevrimdışı moda</strong> geçip oyunu başlatın. Hesap tekrar kod sormaz."], "warnings": ["Her zaman çevrimdışı modda oynayın veya internet bağlantınızı kesin.", "Oyun dosyalarınızı her zaman yedekleyin."], "errors": ["<strong>Too Many Computer:</strong> Yoğunluk hatasıdır. 5-10 dakika bekleyip tekrar deneyin.", "Problem 24 saat içinde çözülecektir. Online girip tekrar çevrimdışı modda oynayın."]}, {"title": "Ubisoft Connect", "steps": ["İletilen mail ve şifre ile Ubisoft Connect'e giriş yapın. <a href=\"https://ubisoftconnect.com/tr-TR/\" target=\"_blank\" style=\"color:#009de0;\">(Buraya Tıklayıp İndirebilirsiniz)</a>", "Güvenilir Cihaz kutucuğunu tıklayın.", "Kod Aktivasyon Sayfasından kodu alın.", "Ayarlar sayfasından <strong>Cloud Eşitleme</strong> tikini kaldırın.", "Kütüphane kısmından oyunu indirin.", "Çevrimdışı moda alıp oynayabilirsiniz."], "warnings": ["Oyuna giriş yapmadan önce <strong>çevrimdışı modda</strong> olduğunuzdan emin olun."], "errors": ["İndirme sırasında offline atmalar olabilir, farklı saatlerde deneyin.", "Çevrimdışı modda uyarı alırsanız önemsemeyin."]}, {"title": "Microsoft / Xbox", "steps": ["Masaüstünüzde <strong>sync</strong> yazıp eşitleme ayarlarına girin, tüm tıkları kapatın.", "Microsoft Store'a iletilen mail ve şifre ile giriş yapın.", "Satın aldığınız oyunu aratıp indirin.", "Xbox uygulamasını indirip size ait bir Xbox hesabıyla giriş yapın.", "Xbox üzerinden oyununuzu açıp oynayabilirsiniz."], "warnings": ["Oyunu <strong>kendi Xbox hesabınız</strong> üzerinden oynamalısınız.", "Microsoft Store PIN sorduğunda kendi bilgisayar pininizi girin."], "errors": ["Store'dan indiremezseniz Xbox uygulamasından girip indirin, sonra kendi hesabınıza geçin."]}, {"title": "FC 26 (EA App)", "steps": ["EA App'e giriş yapın (uygulamadan, tarayıcıdan değil).", "Kod Aktivasyon Sayfasından kodu alın.", "Ayarlar > <strong>\"Update games automatically\"</strong> kutucuğunu kapatın.", "Oyunu indirin, bir defa online başlatın, ana menüye gelince kapatın.", "<strong>Çevrimdışı moda</strong> geçip oynayın. Hesap tekrar kod sormaz."], "warnings": ["Her zaman çevrimdışı modda oynayın veya internet bağlantınızı kesin."], "errors": ["<strong>Too Many Computer:</strong> Yoğunluk hatasıdır. 24 saat içinde çözülür.", "Oyunu online açınca bilgisayarınız tanınır, sonra çevrimdışı oynayabilirsiniz."]}]};
+
+(function(){var c=document.getElementById('mbg');if(!c)return;var x=c.getContext('2d');if(!x)return;var ps=[],raf=0;
+function W(){return window.innerWidth||1920}function H(){return window.innerHeight||1080}
+function mk(){return{x:Math.random()*c.width,y:Math.random()*c.height,o:Math.random()*.4+.08,phase:Math.random()*Math.PI*2,sx:(Math.random()-.5)*.15,sy:(Math.random()-.5)*.12,size:Math.random()*1.5+.5,tw:Math.random()*.03+.01}}
+function setup(){c.width=W();c.height=H();ps=[];var n=Math.floor(c.width*c.height/1800);for(var i=0;i<n;i++)ps.push(mk())}
+function draw(){x.clearRect(0,0,c.width,c.height);for(var i=0;i<ps.length;i++){var p=ps[i];p.x+=p.sx;p.y+=p.sy;if(p.x<-5)p.x=c.width+5;if(p.x>c.width+5)p.x=-5;if(p.y<-5)p.y=c.height+5;if(p.y>c.height+5)p.y=-5;p.phase+=p.tw;var tw=Math.sin(p.phase)*.5+.5;var a=p.o*(.3+tw*.7);x.fillStyle='rgba(250,250,250,'+a+')';x.fillRect(p.x,p.y,p.size,p.size*.8)}raf=requestAnimationFrame(draw)}
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(setup,150)},{passive:true});setup();raf=requestAnimationFrame(draw)})();
+
+function cardHTML(p){
+  var name=p[0],plat=p[1],color=p[2],img=p[3],tag=p[4],price=p[5];
+  var tagHTML = tag==='NEW' ? '<span class="latest-card-new"><i>✦</i> NEW</span>' : (tag? '<span class="latest-card-tag">'+tag+'</span>':'');
+  var nm=name.replace(/"/g,'&quot;');
+  var priceHTML=price?'<span style="color:var(--accent);font-weight:700;font-size:.95rem">'+price+'₺</span>':'';
+  return '<a class="latest-card"><div class="latest-card-media">'
+    +'<img class="latest-card-img" src="'+img+'" alt="'+nm+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'
+    +'<div class="latest-card-ph" style="display:none">🎮</div>'
+    +'<span class="latest-card-plat" style="background:'+color+'26;color:'+color+';border-color:'+color+'55">'+plat+'</span>'
+    +tagHTML+'</div><div class="latest-card-body"><div class="latest-card-name" title="'+nm+'">'+name+'</div>'
+    +'<div class="latest-card-foot">'+(priceHTML||'<span class="latest-card-price-muted">İncele</span>')+'<span class="latest-card-buy">Al →</span></div></div></a>';
+}
+/* ---- product store (localStorage) ---- */
+function getProducts(){try{var s=localStorage.getItem('mg_products');if(s){var a=JSON.parse(s);if(Array.isArray(a))return a}}catch(e){}return PRODUCTS.slice()}
+function saveProducts(a){try{localStorage.setItem('mg_products',JSON.stringify(a))}catch(e){}}
+function renderProducts(){var list=getProducts();
+  document.getElementById('latest-track').innerHTML=list.slice(0,40).map(cardHTML).join('');
+  document.getElementById('products-grid').innerHTML=list.map(cardHTML).join('');
+  var sc=document.getElementById('stat-count');if(sc)sc.textContent=list.length;
+}
+renderProducts();
+
+(function(){var plats=[['Steam','#0073ff'],['Xbox','#107c10'],['Epic Games','#8a8a8a'],['Microsoft Store','#0078d4'],['Rockstar','#f5a623'],['Battle.net','#3fa9f5'],['Ubisoft Connect','#cccccc'],['EA App','#ff5c5c'],['Minecraft','#b68550'],['Windows İşletim Sistemleri','#6366f1']];
+var html='';for(var k=0;k<2;k++)plats.forEach(function(p){html+='<div class="marquee-item"><span class="marquee-name" style="color:'+p[1]+'">'+p[0]+'</span></div>'});document.getElementById('marquee').innerHTML=html})();
+
+(function(){
+  var icons=['🎮','🏰','⚽','🛰️','🧊','⚽'];
+  var tabs=GUIDES.tabs,guides=GUIDES.guides;
+  var tabWrap=document.getElementById('platform-tabs'),body=document.getElementById('guide-body');
+  tabs.forEach(function(t,i){
+    var el=document.createElement('div');el.className='ptab'+(i===0?' active':'');
+    el.innerHTML='<div class="ptab-ico">'+icons[i]+'</div><div class="ptab-name">'+t[0]+'</div><div class="ptab-sub">'+t[1]+'</div>';
+    el.onclick=function(){var all=document.querySelectorAll('.ptab');for(var j=0;j<all.length;j++)all[j].classList.remove('active');el.classList.add('active');render(i)};
+    tabWrap.appendChild(el);
+  });
+  function box(cls,title,items){if(!items||!items.length)return '';return '<div class="guide-box '+cls+'"><h4>'+title+'</h4><ul class="guide-list">'+items.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul></div>'}
+  function render(i){var g=guides[i];
+    body.innerHTML='<div class="guide-content active"><h3>'+g.title+'</h3>'
+      +'<ul class="guide-list">'+g.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'
+      +box('guide-warnings','⚠️ Uyarılar',g.warnings)
+      +box('guide-errors','❌ Hatalar',g.errors)+'</div>';
+  }
+  render(0);
+})();
+
+(function(){var faqs=[['Ürünler ne kadar sürede teslim edilir?','Ödemeniz onaylandıktan sonra anahtarınız anında otomatik olarak teslim edilir.'],['Anahtarımı nasıl doğrularım?','Anahtar Doğrula sayfasına kodunuzu girerek güncel hesap bilgilerinize ulaşabilirsiniz.'],['Ödeme yöntemleri nelerdir?','Kredi kartı, havale/EFT ve popüler cüzdanları destekliyoruz.'],['Sorun yaşarsam ne yapmalıyım?','7/24 aktif Discord ve WhatsApp destek hattımızdan bize ulaşabilirsiniz.']];
+var w=document.getElementById('faq-wrap');w.innerHTML=faqs.map(function(f){return '<div class="hiw-step" style="margin-bottom:14px"><h3 style="margin:0 0 8px">'+f[0]+'</h3><p>'+f[1]+'</p></div>'}).join('')})();
+
+function getKeys(){try{var s=localStorage.getItem('mg_keys');if(s){var a=JSON.parse(s);if(Array.isArray(a))return a}}catch(e){}return []}
+function saveKeys(a){try{localStorage.setItem('mg_keys',JSON.stringify(a))}catch(e){}}
+(function(){var b=document.getElementById('verify-btn'),inp=document.getElementById('verify-input'),msg=document.getElementById('verify-msg');
+if(!b)return;
+b.onclick=function(){
+  var v=(inp.value||'').trim().toUpperCase();msg.style.color='rgba(255,255,255,.5)';
+  if(!v){msg.innerHTML='Lütfen bir anahtar girin.';return}
+  msg.innerHTML='⏳ Kontrol ediliyor...';
+  setTimeout(function(){
+    var keys=getKeys();var found=null,idx=-1;
+    for(var i=0;i<keys.length;i++){if((keys[i].code||'').toUpperCase()===v){found=keys[i];idx=i;break}}
+    if(!found){msg.style.color='#f43f5e';msg.innerHTML='❌ Anahtar bulunamadı veya geçersiz.';return}
+    if(found.used){msg.style.color='#f43f5e';msg.innerHTML='⛔ Bu anahtar daha önce kullanılmış. Her anahtar yalnızca <b>tek seferlik</b> kullanılabilir.'+(found.usedAt?'<br><span style="color:rgba(255,255,255,.4);font-size:.82rem">Kullanım: '+found.usedAt+'</span>':'');return}
+    // mark used (single-use)
+    keys[idx].used=true;
+    try{keys[idx].usedAt=new Date().toLocaleString('tr-TR')}catch(e){keys[idx].usedAt='-'}
+    saveKeys(keys);
+    msg.style.color='';
+    msg.innerHTML='<div style="text-align:left;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);border-radius:14px;padding:18px;margin-top:6px">'
+      +'<div style="color:#22c55e;font-weight:700;margin-bottom:12px">✅ Anahtar doğrulandı!</div>'
+      +'<div style="display:grid;gap:10px;font-size:.92rem">'
+      +'<div><span style="color:rgba(255,255,255,.45)">🎮 Oyun:</span> <b>'+(found.product||'-')+'</b></div>'
+      +'<div style="display:flex;align-items:center;gap:8px"><span style="color:rgba(255,255,255,.45)">👤 Kullanıcı:</span> <b class="vf-copy" style="cursor:pointer" title="Kopyala">'+(found.user||'-')+'</b></div>'
+      +'<div style="display:flex;align-items:center;gap:8px"><span style="color:rgba(255,255,255,.45)">🔑 Şifre:</span> <b class="vf-copy" style="cursor:pointer" title="Kopyala">'+(found.pass||'-')+'</b></div>'
+      +(found.note?'<div><span style="color:rgba(255,255,255,.45)">📝 Not:</span> '+found.note+'</div>':'')
+      +'</div><div style="margin-top:12px;font-size:.78rem;color:rgba(255,255,255,.4)">Bilgilere tıklayarak kopyalayabilirsiniz. Kurulum için "Nasıl Kullanılır" sayfasına bakın.</div></div>';
+    document.querySelectorAll('.vf-copy').forEach(function(el){el.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(el.textContent);var o=el.style.color;el.style.color='#22c55e';el.textContent=el.textContent+' ✓';setTimeout(function(){el.style.color=o},1000)}});
+  },600);
+};
+inp.onkeydown=function(e){if(e.key==='Enter')b.click()};})();
+
+(function(){
+  var items=document.querySelectorAll('.lamp-nav-item');
+  var inner=document.querySelector('.lamp-navbar-inner'),slider=document.getElementById('lamp-slider'),glow=document.getElementById('lamp-glow');
+  function move(item){var r=item.getBoundingClientRect(),ir=inner.getBoundingClientRect();var l=r.left-ir.left;slider.style.left=l+'px';slider.style.width=r.width+'px';glow.style.left=l+'px';glow.style.width=r.width+'px'}
+  function go(page){
+    var ps=document.querySelectorAll('.page');for(var i=0;i<ps.length;i++)ps[i].classList.remove('active');
+    var el=document.getElementById('page-'+page);if(el)el.classList.add('active');
+    items.forEach(function(x){x.classList.remove('active');if(x.getAttribute('data-page')===page){x.classList.add('active');move(x)}});
+    if(page==='admin'&&window._adminShowState)window._adminShowState();
+    window.scrollTo(0,0);
+  }
+  items.forEach(function(it){it.onclick=function(){go(it.getAttribute('data-page'))}});
+  var gt=document.querySelectorAll('[data-goto]');for(var i=0;i<gt.length;i++){(function(el){el.style.cursor='pointer';el.onclick=function(){go(el.getAttribute('data-goto'))}})(gt[i])}
+  var a=document.querySelector('.lamp-nav-item.active');slider.style.transition='none';glow.style.transition='none';move(a);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){slider.style.transition='';glow.style.transition=''})});
+  window.addEventListener('resize',function(){var ac=document.querySelector('.lamp-nav-item.active');if(ac)move(ac)});
+})();
+
+(function(){var b=document.getElementById('music-btn');if(b)b.onclick=function(){b.classList.toggle('paused')}})();
+
+/* ================= ADMIN PANEL ================= */
+(function(){
+  // ---- helpers ----
+  function getPass(){return localStorage.getItem('mg_admin_pass')||'admin123'}
+  function setPass(p){localStorage.setItem('mg_admin_pass',p)}
+  function isAuthed(){return sessionStorage.getItem('mg_admin_ok')==='1'}
+  function showToast(msg,dur){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},dur||2000)}
+  function now(){return new Date().toLocaleString('tr-TR')}
+  function getLogs(){try{var s=localStorage.getItem('mg_logs');if(s){var a=JSON.parse(s);if(Array.isArray(a))return a}}catch(e){}return []}
+  function saveLogs(a){try{localStorage.setItem('mg_logs',JSON.stringify(a))}catch(e){}}
+  function addLog(type,text){var logs=getLogs();logs.unshift({type:type,text:text,time:now()});if(logs.length>200)logs.length=200;saveLogs(logs)}
+  function getSettings(){try{var s=localStorage.getItem('mg_settings');if(s)return JSON.parse(s)}catch(e){}return{}}
+  function saveSettings(o){try{localStorage.setItem('mg_settings',JSON.stringify(o))}catch(e){}}
+
+  var loginBox=document.getElementById('admin-login'),panel=document.getElementById('admin-panel');
+  var currentView='dashboard';
+
+  function showState(){
+    var ok=isAuthed();
+    loginBox.style.display=ok?'none':'block';
+    panel.style.display=ok?'block':'none';
+    if(ok){switchView('dashboard');renderDashboard()}
+  }
+
+  // ---- login ----
+  var lp=document.getElementById('admin-pass'),lb=document.getElementById('admin-login-btn'),lm=document.getElementById('admin-login-msg');
+  function tryLogin(){
+    if((lp.value||'')===getPass()){
+      sessionStorage.setItem('mg_admin_ok','1');lp.value='';lm.textContent='';showState();
+      addLog('login','Yönetim paneline giriş yapıldı');
+    }else{lm.textContent='Hatalı şifre.'}
+  }
+  lb.onclick=tryLogin;lp.onkeydown=function(e){if(e.key==='Enter')tryLogin()};
+  document.getElementById('admin-logout').onclick=function(){
+    addLog('login','Yönetim panelinden çıkış yapıldı');
+    sessionStorage.removeItem('mg_admin_ok');showState()
+  };
+
+  // ---- tabs ----
+  var allViews=['dashboard','products','keys','logs','settings'];
+  function switchView(v){
+    currentView=v;
+    allViews.forEach(function(id){
+      var el=document.getElementById('admin-view-'+id);
+      if(el)el.style.display=id===v?'block':'none';
+    });
+    document.querySelectorAll('.admin-tab').forEach(function(t){
+      t.classList.toggle('active',t.getAttribute('data-view')===v);
+    });
+    if(v==='dashboard')renderDashboard();
+    if(v==='products')renderTable();
+    if(v==='keys')renderKeys();
+    if(v==='logs')renderLogs();
+    if(v==='settings')loadSettings();
+  }
+  document.querySelectorAll('.admin-tab').forEach(function(t){t.onclick=function(){switchView(t.getAttribute('data-view'))}});
+
+  // ============================================================
+  //  DASHBOARD
+  // ============================================================
+  function renderDashboard(){
+    var prods=getProducts(),keys=getKeys();
+    var activeKeys=keys.filter(function(k){return!k.used}).length;
+    var usedKeys=keys.filter(function(k){return!!k.used}).length;
+    var logs=getLogs();
+
+    var platformCount={};
+    prods.forEach(function(p){var n=p[1];platformCount[n]=(platformCount[n]||0)+1});
+
+    var cards=[
+      {icon:'📦',val:prods.length,label:'Toplam Ürün',sub:prods.length+' ürün listeleniyor'},
+      {icon:'🔑',val:keys.length,label:'Toplam Anahtar',sub:activeKeys+' aktif, '+usedKeys+' kullanıldı'},
+      {icon:'✅',val:usedKeys,label:'Kullanılan Anahtar',sub:keys.length?Math.round(usedKeys/keys.length*100)+'% kullanım':'—'},
+      {icon:'📋',val:logs.length,label:'Aktivite Kaydı',sub:logs.length+' işlem loglandı'}
+    ];
+    document.getElementById('dash-cards').innerHTML=cards.map(function(c){
+      var pct=c.label==='Kullanılan Anahtar'&&keys.length?Math.round(usedKeys/keys.length*100):0;
+      return '<div class="dash-card"><span class="dash-card-icon">'+c.icon+'</span><div class="dash-card-val">'+c.val+'</div><div class="dash-card-label">'+c.label+'</div><div class="dash-card-sub">'+c.sub+'</div>'
+        +(pct?'<div class="dash-bar-wrap"><div class="dash-bar-fill" style="width:'+pct+'%"></div></div>':'')+'</div>';
+    }).join('');
+
+    // platform breakdown
+    var platKeys=Object.keys(platformCount).sort(function(a,b){return platformCount[b]-platformCount[a]});
+    var platColors={Steam:'#0073ff',Xbox:'#107c10','Epic Games':'#8a8a8a','Microsoft Store':'#0078d4',Rockstar:'#f5a623','Battle.net':'#3fa9f5','Ubisoft Connect':'#cccccc','EA App':'#ff5c5c',Minecraft:'#b68550',Windows:'#6366f1'};
+    document.getElementById('dash-platforms').innerHTML=platKeys.map(function(name){
+      var count=platformCount[name];
+      var pct=prods.length?Math.round(count/prods.length*100):0;
+      var color=platColors[name]||'#fff';
+      return '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:.85rem;font-weight:600;color:'+color+'">'+name+'</span><span style="font-size:.8rem;color:rgba(255,255,255,.4)">'+count+' ürün (%'+pct+')</span></div><div class="dash-bar-wrap"><div class="dash-bar-fill" style="width:'+pct+'%;background:'+color+'"></div></div></div>';
+    }).join('')||'<p style="color:rgba(255,255,255,.4);font-size:.85rem">Henüz ürün yok</p>';
+
+    // recent logs
+    var recent=logs.slice(0,8);
+    document.getElementById('dash-recent').innerHTML=recent.length?recent.map(function(l){
+      return '<div class="log-item"><div class="log-dot '+l.type+'"></div><div class="log-text">'+l.text+'</div><div class="log-time">'+l.time+'</div></div>';
+    }).join(''):'<p style="color:rgba(255,255,255,.4);font-size:.85rem;padding:10px 0">Henüz aktivite yok</p>';
+  }
+
+  // ============================================================
+  //  PRODUCTS
+  // ============================================================
+  var search=document.getElementById('admin-search');
+  function renderTable(){
+    var list=getProducts();var q=(search.value||'').toLowerCase();
+    document.getElementById('admin-count').textContent=list.length;
+    var rows='';
+    list.forEach(function(p,i){
+      if(q && p[0].toLowerCase().indexOf(q)<0)return;
+      var price=p[5]?(p[5]+'₺'):'—';
+      rows+='<tr><td><img class="admin-thumb" src="'+p[3]+'" onerror="this.style.opacity=.2"></td>'
+        +'<td>'+p[0].replace(/</g,'&lt;')+'</td>'
+        +'<td><span class="admin-plat-pill" style="background:'+p[2]+'26;color:'+p[2]+';border-color:'+p[2]+'55">'+p[1]+'</span></td>'
+        +'<td style="color:var(--accent);font-weight:600">'+price+'</td>'
+        +'<td style="color:rgba(255,255,255,.6)">'+(p[4]||'—')+'</td>'
+        +'<td><span class="admin-mini" data-edit="'+i+'">Düzenle</span><span class="admin-mini del" data-del="'+i+'">Sil</span></td></tr>';
+    });
+    document.getElementById('admin-rows').innerHTML=rows||'<tr><td colspan="6" style="text-align:center;padding:30px;color:rgba(255,255,255,.4)">Ürün yok</td></tr>';
+    document.querySelectorAll('[data-edit]').forEach(function(el){el.onclick=function(){openModal(parseInt(el.getAttribute('data-edit')))}});
+    document.querySelectorAll('[data-del]').forEach(function(el){el.onclick=function(){
+      var i=parseInt(el.getAttribute('data-del'));var list=getProducts();
+      if(confirm('"'+list[i][0]+'" silinsin mi?')){
+        addLog('del','<b>'+list[i][0]+'</b> ürünü silindi');
+        list.splice(i,1);saveProducts(list);renderProducts();renderTable();renderDashboard();
+        showToast('Ürün silindi');
+      }
+    }});
+  }
+  search.oninput=renderTable;
+
+  // ---- product modal ----
+  var modal=document.getElementById('admin-modal'),editIdx=-1;
+  var fName=document.getElementById('f-name'),fPlat=document.getElementById('f-plat'),fImg=document.getElementById('f-img'),fTag=document.getElementById('f-tag'),fPrice=document.getElementById('f-price');
+  function openModal(i){
+    editIdx=(typeof i==='number')?i:-1;
+    document.getElementById('modal-title').textContent=editIdx>=0?'Ürün Düzenle':'Ürün Ekle';
+    if(editIdx>=0){var p=getProducts()[editIdx];fName.value=p[0];fImg.value=p[3];fTag.value=p[4]||'';fPrice.value=p[5]||'';
+      var found='Steam|#0073ff';Array.prototype.forEach.call(fPlat.options,function(o){if(o.value.split('|')[0]===p[1])found=o.value});fPlat.value=found;
+    }else{fName.value='';fImg.value='';fTag.value='';fPrice.value='';fPlat.selectedIndex=0}
+    modal.classList.add('open');fName.focus();
+  }
+  document.getElementById('admin-add').onclick=function(){openModal(-1)};
+  document.getElementById('modal-cancel').onclick=function(){modal.classList.remove('open')};
+  modal.onclick=function(e){if(e.target===modal)modal.classList.remove('open')};
+  document.getElementById('modal-save').onclick=function(){
+    var name=(fName.value||'').trim();if(!name){alert('Ürün adı gerekli');return}
+    var pp=fPlat.value.split('|');var price=(fPrice.value||'').trim();
+    var rec=[name,pp[0],pp[1],(fImg.value||'').trim(),fTag.value,price?parseFloat(price):undefined];
+    var list=getProducts();
+    if(editIdx>=0){addLog('edit','<b>'+name+'</b> ürünü güncellendi');list[editIdx]=rec}
+    else{addLog('add','<b>'+name+'</b> ürünü eklendi');list.unshift(rec)}
+    saveProducts(list);renderProducts();renderTable();renderDashboard();modal.classList.remove('open');
+    showToast(editIdx>=0?'Ürün güncellendi':'Ürün eklendi');
+  };
+
+  // export / import / reset
+  document.getElementById('admin-export').onclick=function(){
+    var blob=new Blob([JSON.stringify(getProducts(),null,1)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mgshopp-urunler.json';a.click();
+    addLog('edit','Ürünler dışa aktarıldı');showToast('Ürünler dışa aktarıldı');
+  };
+  document.getElementById('admin-import-btn').onclick=function(){document.getElementById('admin-import').click()};
+  document.getElementById('admin-import').onchange=function(e){
+    var f=e.target.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){try{var a=JSON.parse(r.result);if(Array.isArray(a)){saveProducts(a);renderProducts();renderTable();addLog('add',a.length+' ürün içe aktarıldı');showToast(a.length+' ürün içe aktarıldı')}else alert('Geçersiz dosya')}catch(err){alert('JSON okunamadı')}};
+    r.readAsText(f);e.target.value='';
+  };
+  document.getElementById('admin-reset').onclick=function(){if(confirm('Tüm ürünler orijinal listeye sıfırlansın mı?')){localStorage.removeItem('mg_products');addLog('del','Ürünler sıfırlandı');renderProducts();renderTable();renderDashboard();showToast('Ürünler sıfırlandı')}};
+
+  // ============================================================
+  //  KEYS
+  // ============================================================
+  var keySearch=document.getElementById('admin-key-search');
+  var keyFilter='all';
+
+  // filter pills
+  document.querySelectorAll('#key-filters .filter-pill').forEach(function(pill){
+    pill.onclick=function(){
+      document.querySelectorAll('#key-filters .filter-pill').forEach(function(x){x.classList.remove('active')});
+      pill.classList.add('active');
+      keyFilter=pill.getAttribute('data-filter');
+      renderKeys();
+    };
+  });
+
+  function renderKeys(){
+    var keys=getKeys();var q=(keySearch.value||'').toLowerCase();
+    var filtered=keys.filter(function(k){
+      if(q && (k.code+' '+k.product+' '+k.user).toLowerCase().indexOf(q)<0)return false;
+      if(keyFilter==='active'&&k.used)return false;
+      if(keyFilter==='used'&&!k.used)return false;
+      return true;
+    });
+    document.getElementById('admin-key-count').textContent=filtered.length;
+    var rows='';
+    filtered.forEach(function(k){
+      var origIdx=keys.indexOf(k);
+      rows+='<tr><td><span class="admin-code">'+k.code+'</span></td>'
+        +'<td>'+(k.product||'-').replace(/</g,'&lt;')+'</td>'
+        +'<td style="color:rgba(255,255,255,.7)">'+(k.user||'-')+'</td>'
+        +'<td style="color:rgba(255,255,255,.7)">'+(k.pass||'-')+'</td>'
+        +'<td>'+(k.used?'<span class="admin-pill-used" title="'+(k.usedAt||'')+'">Kullanıldı</span>':'<span class="admin-pill-active">Aktif</span>')+'</td>'
+        +'<td>'+(k.used?'<span class="admin-mini" data-kreset="'+origIdx+'" style="color:#22c55e;border-color:rgba(34,197,94,.3)">Aktifleştir</span>':'<span class="admin-mini" data-kedit="'+origIdx+'">Düzenle</span>')+'<span class="admin-mini del" data-kdel="'+origIdx+'">Sil</span></td></tr>';
+    });
+    document.getElementById('admin-key-rows').innerHTML=rows||'<tr><td colspan="6" style="text-align:center;padding:30px;color:rgba(255,255,255,.4)">Anahtar yok</td></tr>';
+    document.querySelectorAll('[data-kedit]').forEach(function(el){el.onclick=function(){openKeyModal(parseInt(el.getAttribute('data-kedit')))}});
+    document.querySelectorAll('[data-kdel]').forEach(function(el){el.onclick=function(){
+      var i=parseInt(el.getAttribute('data-kdel'));var keys=getKeys();
+      if(confirm('"'+keys[i].code+'" anahtarı silinsin mi?')){
+        addLog('del','Anahtar <b>'+keys[i].code+'</b> silindi');
+        keys.splice(i,1);saveKeys(keys);renderKeys();renderDashboard();showToast('Anahtar silindi')
+      }
+    }});
+    document.querySelectorAll('[data-kreset]').forEach(function(el){el.onclick=function(){
+      var i=parseInt(el.getAttribute('data-kreset'));var keys=getKeys();
+      keys[i].used=false;delete keys[i].usedAt;saveKeys(keys);
+      addLog('edit','Anahtar <b>'+keys[i].code+'</b> aktifleştirildi');
+      renderKeys();renderDashboard();showToast('Anahtar aktifleştirildi')
+    }});
+  }
+  keySearch.oninput=renderKeys;
+
+  function genCode(){var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';function blk(){var s='';for(var i=0;i<4;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s}return 'MG-'+blk()+'-'+blk()+'-'+blk()}
+
+  // ---- single key modal ----
+  var keyModal=document.getElementById('key-modal'),kEdit=-1;
+  var kCode=document.getElementById('k-code'),kProd=document.getElementById('k-product'),kUser=document.getElementById('k-user'),kPass=document.getElementById('k-pass'),kNote=document.getElementById('k-note'),kCount=document.getElementById('k-count');
+  var kMultiResult=document.getElementById('k-multi-result');
+  function fillProductOptions(sel,el){var list=getProducts();el.innerHTML=list.map(function(p){return '<option'+(p[0]===sel?' selected':'')+'>'+p[0].replace(/</g,'&lt;')+'</option>'}).join('')}
+  function openKeyModal(i){
+    kEdit=(typeof i==='number')?i:-1;
+    document.getElementById('key-modal-title').textContent=kEdit>=0?'Anahtar Düzenle':'Anahtar Oluştur';
+    kMultiResult.style.display='none';
+    if(kEdit>=0){var k=getKeys()[kEdit];kCode.value=k.code;fillProductOptions(k.product,kProd);kUser.value=k.user||'';kPass.value=k.pass||'';kNote.value=k.note||'';kCount.value='1';kCount.disabled=true}
+    else{kCode.value=genCode();fillProductOptions('',kProd);kUser.value='';kPass.value='';kNote.value='';kCount.value='1';kCount.disabled=false}
+    keyModal.classList.add('open');
+  }
+  document.getElementById('admin-key-add').onclick=function(){openKeyModal(-1)};
+  document.getElementById('k-gen').onclick=function(){kCode.value=genCode()};
+  document.getElementById('key-cancel').onclick=function(){keyModal.classList.remove('open')};
+  keyModal.onclick=function(e){if(e.target===keyModal)keyModal.classList.remove('open')};
+  document.getElementById('key-save').onclick=function(){
+    var count=parseInt(kCount.value)||1;if(count<1)count=1;if(count>100)count=100;
+    var product=kProd.value;
+    var user=(kUser.value||'').trim();
+    var pass=(kPass.value||'').trim();
+    var note=(kNote.value||'').trim();
+    var keys=getKeys();
+
+    // tekli düzenleme modunda
+    if(kEdit>=0){
+      var code=(kCode.value||'').trim();if(!code){alert('Anahtar kodu gerekli');return}
+      for(var j=0;j<keys.length;j++){if(j!==kEdit && (keys[j].code||'').toUpperCase()===code.toUpperCase()){alert('Bu anahtar zaten var');return}}
+      var rec={code:code,product:product,user:user,pass:pass,note:note,used:getKeys()[kEdit].used};
+      addLog('edit','Anahtar <b>'+code+'</b> güncellendi');keys[kEdit]=rec;
+      saveKeys(keys);renderKeys();renderDashboard();keyModal.classList.remove('open');
+      showToast('Anahtar güncellendi');return;
+    }
+
+    // çoklu üretim modunda
+    if(count===1){
+      var code=(kCode.value||'').trim();if(!code){alert('Anahtar kodu gerekli');return}
+      for(var j=0;j<keys.length;j++){if((keys[j].code||'').toUpperCase()===code.toUpperCase()){alert('Bu anahtar zaten var');return}}
+      keys.unshift({code:code,product:product,user:user,pass:pass,note:note,used:false});
+      addLog('add','Anahtar <b>'+code+'</b> oluşturuldu');
+      saveKeys(keys);renderKeys();renderDashboard();keyModal.classList.remove('open');
+      showToast('Anahtar oluşturuldu');
+    }else{
+      var codes=[];var dupes=0;
+      for(var n=0;n<count;n++){
+        var code;var tries=0;
+        do{code=genCode();tries++}while(tries<50&&keys.some(function(k){return k.code===code})&&codes.indexOf(code)<0);
+        if(codes.indexOf(code)>=0){dupes++;continue}
+        keys.unshift({code:code,product:product,user:user,pass:pass,note:note,used:false});
+        codes.push(code);
+      }
+      saveKeys(keys);renderKeys();renderDashboard();
+      addLog('add','<b>'+codes.length+'</b> adet anahtar üretildi ('+product+')');
+      kMultiResult.style.display='block';
+      kMultiResult.innerHTML='<div style="color:#22c55e;font-weight:700;margin-bottom:8px">✅ '+codes.length+' anahtar üretildi!</div><div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;color:rgba(255,255,255,.7)">'+codes.join('<br>')+'</div>';
+      showToast(codes.length+' anahtar üretildi');
+    }
+  };
+
+  // ============================================================
+  //  LOGS
+  // ============================================================
+  var logSearch=document.getElementById('admin-log-search');
+  function renderLogs(){
+    var logs=getLogs();var q=(logSearch.value||'').toLowerCase();
+    var filtered=logs.filter(function(l){return !q||l.text.toLowerCase().indexOf(q)>=0});
+    document.getElementById('admin-log-count').textContent=filtered.length;
+    document.getElementById('admin-log-list').innerHTML=filtered.length?filtered.map(function(l){
+      return '<div class="log-item"><div class="log-dot '+l.type+'"></div><div class="log-text">'+l.text+'</div><div class="log-time">'+l.time+'</div></div>';
+    }).join(''):'<p style="color:rgba(255,255,255,.4);font-size:.85rem;padding:20px 0;text-align:center">Kayıt yok</p>';
+  }
+  logSearch.oninput=renderLogs;
+  document.getElementById('admin-log-clear').onclick=function(){
+    if(confirm('Tüm günlük kayıtları silinsin mi?')){saveLogs([]);renderLogs();renderDashboard();showToast('Günlükler temizlendi')}
+  };
+
+  // ============================================================
+  //  SETTINGS
+  // ============================================================
+  function loadSettings(){
+    var s=getSettings();
+    document.getElementById('s-site-title').value=s.siteTitle||'mgshopp';
+    document.getElementById('s-site-hero').value=s.siteHero||'Dijital Oyun Anahtarları';
+  }
+  document.getElementById('s-pass-save').onclick=function(){
+    var old=document.getElementById('s-old-pass').value;
+    var np=document.getElementById('s-new-pass').value;
+    var np2=document.getElementById('s-new-pass2').value;
+    if(old!==getPass()){showToast('Mevcut şifre hatalı');return}
+    if(!np||np.length<4){showToast('Yeni şifre en az 4 karakter olmalı');return}
+    if(np!==np2){showToast('Şifreler eşleşmiyor');return}
+    setPass(np);document.getElementById('s-old-pass').value='';document.getElementById('s-new-pass').value='';document.getElementById('s-new-pass2').value='';
+    addLog('settings','Şifre değiştirildi');showToast('Şifre güncellendi');
+  };
+  document.getElementById('s-site-save').onclick=function(){
+    var s=getSettings();
+    s.siteTitle=(document.getElementById('s-site-title').value||'mgshopp').trim();
+    s.siteHero=(document.getElementById('s-site-hero').value||'').trim();
+    saveSettings(s);
+    if(s.siteTitle)document.title=s.siteTitle+' - Dijital Oyun Anahtarı';
+    addLog('settings','Site ayarları güncellendi');showToast('Ayarlar kaydedildi');
+  };
+  document.getElementById('s-clear-keys').onclick=function(){
+    if(confirm('Tüm anahtarlar silinsin mi? Bu işlem geri alınamaz!')){saveKeys([]);renderKeys();renderDashboard();showToast('Tüm anahtarlar silindi');addLog('del','Tüm anahtarlar silindi')}
+  };
+  document.getElementById('s-clear-logs').onclick=function(){
+    if(confirm('Tüm günlük kayıtları silinsin mi?')){saveLogs([]);renderLogs();renderDashboard();showToast('Günlükler temizlendi')}
+  };
+  document.getElementById('s-export-all').onclick=function(){
+    var data={products:getProducts(),keys:getKeys(),logs:getLogs(),settings:getSettings(),exportDate:now()};
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mgshopp-full-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+    addLog('edit','Tüm veriler dışa aktarıldı');showToast('Yedek indirildi');
+  };
+
+  // ---- apply saved settings on load ----
+  var saved=getSettings();
+  if(saved.siteTitle)document.title=saved.siteTitle+' - Dijital Oyun Anahtarı';
+
+  window._adminShowState=showState;
+})();
+</script>
+</body>
+</html>
